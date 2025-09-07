@@ -4,7 +4,7 @@ const jwt = require("jsonwebtoken");
 const userModel = require("../models/user-model");
 const { generateToken } = require("../utils/generateToken");
 
-module.exports.RegisterUser = async function (req, res) {
+module.exports.registerUser = async function (req, res) {
   try {
     let { name, password, email } = req.body;
 
@@ -28,7 +28,8 @@ module.exports.RegisterUser = async function (req, res) {
           });
           let token = generateToken(user);
           res.cookie("token", token);
-          res.send("User Created Successfully");
+          
+          
         }
       });
     });
@@ -49,6 +50,7 @@ module.exports.loginUser = async function (req, res) {
         
         let token = generateToken(user);
         res.cookie("token", token);
+        res.status(200).send("user login successfully")
       } else {
         res.send("Invalid email or password");
       }
